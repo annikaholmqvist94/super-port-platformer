@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://clko4yj4coc5r"]
 
 [ext_resource type="Script" uid="uid://0uaqvpj10joy" path="res://Player.cs" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://ct5op22jf20lf" path="res://door.tscn" id="2_door"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
 size = Vector2(40, 40)
@@ -8,6 +9,7 @@ size = Vector2(40, 40)
 [node name="Player" type="CharacterBody2D" unique_id=1381842015]
 collision_layer = 2
 script = ExtResource("1_player")
+DoorScene = ExtResource("2_door")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1009831194]
 shape = SubResource("RectangleShape2D_7dm0k")
