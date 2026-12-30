@@ -1,0 +1,25 @@
+using Godot;
+
+public partial class Player : CharacterBody2D
+{
+	[Export] public float Speed { get; set; } = 300f;
+	[Export] public float JumpVelocity { get; set; } = -450f;
+	[Export] public float Gravity { get; set; } = 1200f;
+
+	public override void _PhysicsProcess(double delta)
+	{
+		Vector2 velocity = Velocity;
+
+		if (!IsOnFloor())
+			velocity.Y += Gravity * (float)delta;
+
+		float direction = Input.GetAxis("move_left", "move_right");
+		velocity.X = direction * Speed;
+
+		if (Input.IsActionJustPressed("jump") && IsOnFloor())
+			velocity.Y = JumpVelocity;
+
+		Velocity = velocity;
+		MoveAndSlide();
+	}
+}
