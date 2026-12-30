@@ -12,7 +12,10 @@ public partial class Door : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 		if (IsOnFloor())
+		{
+			Velocity = Vector2.Zero;
 			return;
+		}
 
 		Vector2 velocity = Velocity;
 		velocity.Y += Gravity * (float)delta;
