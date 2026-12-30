@@ -181,6 +181,51 @@ offset_right = 20.0
 offset_bottom = 30.0
 color = Color(1, 0.85, 0.1, 1)
 
+[node name="Hints" type="Node2D" parent="."]
+
+[node name="MoveHint" type="Label" parent="Hints"]
+offset_left = 60.0
+offset_top = 330.0
+offset_right = 660.0
+offset_bottom = 400.0
+theme_override_font_sizes/font_size = 20
+text = "Arrow keys or A and D to move
+Space to jump"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ThrowHint" type="Label" parent="Hints"]
+offset_left = 852.0
+offset_top = 330.0
+offset_right = 1452.0
+offset_bottom = 400.0
+theme_override_font_sizes/font_size = 20
+text = "Hold E for a longer throw, release to throw your door
+Press E again to step out where it lands"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RewindHint" type="Label" parent="Hints"]
+offset_left = 1842.0
+offset_top = 330.0
+offset_right = 2442.0
+offset_bottom = 400.0
+theme_override_font_sizes/font_size = 20
+text = "Hold R to rewind time"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlyHint" type="Label" parent="Hints"]
+offset_left = 3700.0
+offset_top = 330.0
+offset_right = 4300.0
+offset_bottom = 400.0
+theme_override_font_sizes/font_size = 20
+text = "The wall is too high to jump
+Press E while the door is still flying to keep its speed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Player" parent="." unique_id=280642094 instance=ExtResource("1_player")]
 position = Vector2(108, 520)
 
