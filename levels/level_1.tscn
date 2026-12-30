@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ca6k2dsh15h26"]
 
-[ext_resource type="PackedScene" uid="uid://clko4yj4coc5r" path="res://player.tscn" id="1_player"]
-[ext_resource type="Script" uid="uid://cpu8pkdmtcylj" path="res://DeathZone.cs" id="2_deathzone"]
-[ext_resource type="Script" uid="uid://bpwv2s5ut4rwu" path="res://Goal.cs" id="3_goal"]
+[ext_resource type="PackedScene" uid="uid://clko4yj4coc5r" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Script" uid="uid://cpu8pkdmtcylj" path="res://levels/DeathZone.cs" id="2_deathzone"]
+[ext_resource type="Script" uid="uid://bpwv2s5ut4rwu" path="res://levels/Goal.cs" id="3_goal"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Floor1"]
 size = Vector2(700, 200)

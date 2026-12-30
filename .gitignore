@@ -5,3 +5,4 @@
 # Lokala filer
 .DS_Store
 .claude/
+*.csproj.old
