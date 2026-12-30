@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://clko4yj4coc5r" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="Script" uid="uid://cpu8pkdmtcylj" path="res://levels/DeathZone.cs" id="2_deathzone"]
 [ext_resource type="Script" uid="uid://bpwv2s5ut4rwu" path="res://levels/Goal.cs" id="3_goal"]
+[ext_resource type="PackedScene" path="res://levels/win_screen.tscn" id="4_winscreen"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Floor1"]
 size = Vector2(720, 216)
@@ -168,6 +169,7 @@ shape = SubResource("RectangleShape2D_DeathZone")
 position = Vector2(6300, 150)
 collision_mask = 2
 script = ExtResource("3_goal")
+WinScreenScene = ExtResource("4_winscreen")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=1268616110]
 shape = SubResource("RectangleShape2D_Goal")
