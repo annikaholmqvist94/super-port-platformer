@@ -12,6 +12,7 @@ public partial class Player : CharacterBody2D
 	[Export] public Vector2 ThrowVelocity { get; set; } = new Vector2(500, -850);
 	[Export] public float ChargeTime { get; set; } = 0.6f;
 	[Export] public float DoorBoost { get; set; } = 1.2f;
+	[Export] public float RewindSeconds { get; set; } = 5f;
 
 	private float _coyoteTimer;
 	private float _facing = 1f;
@@ -20,15 +21,25 @@ public partial class Player : CharacterBody2D
 	private bool _canThrow;
 	private Door _door;
 	private ColorRect _body;
+	private RewindBuffer<PlayerSnapshot> _history;
 
 	public override void _Ready()
 	{
 		_body = GetNode<ColorRect>("ColorRect");
 		_body.PivotOffset = new Vector2(20, 40);
+		_history = new RewindBuffer<PlayerSnapshot>((int)(RewindSeconds * Engine.PhysicsTicksPerSecond));
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (Input.IsActionPressed("rewind"))
+		{
+			Rewind();
+			return;
+		}
+
+		_body.Modulate = Colors.White;
+
 		Vector2 velocity = Velocity;
 
 		if (IsOnFloor())
@@ -79,6 +90,20 @@ public partial class Player : CharacterBody2D
 
 		Velocity = velocity;
 		MoveAndSlide();
+		_history.Push(new PlayerSnapshot(GlobalPosition, Velocity));
+	}
+
+	private void Rewind()
+	{
+		_isCharging = false;
+		_body.Scale = Vector2.One;
+		_body.Modulate = new Color(1, 1, 1, 0.5f);
+
+		if (_history.TryPop(out PlayerSnapshot snapshot))
+		{
+			GlobalPosition = snapshot.Position;
+			Velocity = snapshot.Velocity;
+		}
 	}
 
 	private void ThrowDoor()
