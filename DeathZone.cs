@@ -9,7 +9,7 @@ public partial class DeathZone : Area2D
 
 	private void OnBodyEntered(Node2D body)
 	{
-		if (body is Player)
-			GetTree().CallDeferred(SceneTree.MethodName.ReloadCurrentScene);
+		if (body is Player player)
+			player.RewindToGround();
 	}
 }

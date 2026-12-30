@@ -13,12 +13,14 @@ public partial class Player : CharacterBody2D
 	[Export] public float ChargeTime { get; set; } = 0.6f;
 	[Export] public float DoorBoost { get; set; } = 1.2f;
 	[Export] public float RewindSeconds { get; set; } = 5f;
+	[Export] public float DoorFallLimit { get; set; } = 900f;
 
 	private float _coyoteTimer;
 	private float _facing = 1f;
 	private float _charge;
 	private bool _isCharging;
 	private bool _canThrow;
+	private bool _isRewindingToGround;
 	private Door _door;
 	private ColorRect _body;
 	private RewindBuffer<PlayerSnapshot> _history;
@@ -32,7 +34,7 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (Input.IsActionPressed("rewind"))
+		if (Input.IsActionPressed("rewind") || _isRewindingToGround)
 		{
 			Rewind();
 			return;
@@ -90,7 +92,28 @@ public partial class Player : CharacterBody2D
 
 		Velocity = velocity;
 		MoveAndSlide();
-		_history.Push(new PlayerSnapshot(GlobalPosition, Velocity));
+
+		if (_door != null && _door.GlobalPosition.Y > DoorFallLimit)
+			RemoveDoor();
+
+		_history.Push(TakeSnapshot());
+	}
+
+	public void RewindToGround()
+	{
+		_isRewindingToGround = true;
+	}
+
+	private PlayerSnapshot TakeSnapshot()
+	{
+		return new PlayerSnapshot(
+			GlobalPosition,
+			Velocity,
+			IsOnFloor(),
+			_canThrow,
+			_door != null,
+			_door?.GlobalPosition ?? Vector2.Zero,
+			_door?.Velocity ?? Vector2.Zero);
 	}
 
 	private void Rewind()
@@ -103,7 +126,46 @@ public partial class Player : CharacterBody2D
 		{
 			GlobalPosition = snapshot.Position;
 			Velocity = snapshot.Velocity;
+			_canThrow = snapshot.CanThrow;
+			RestoreDoor(snapshot);
+
+			if (_isRewindingToGround && snapshot.OnFloor)
+			{
+				_isRewindingToGround = false;
+				Velocity = Vector2.Zero;
+			}
 		}
+		else if (_isRewindingToGround)
+		{
+			GetTree().ReloadCurrentScene();
+		}
+	}
+
+	private void RestoreDoor(PlayerSnapshot snapshot)
+	{
+		if (!snapshot.HasDoor)
+		{
+			RemoveDoor();
+			return;
+		}
+
+		if (_door == null)
+			CreateDoor();
+
+		_door.GlobalPosition = snapshot.DoorPosition;
+		_door.Velocity = snapshot.DoorVelocity;
+	}
+
+	private void CreateDoor()
+	{
+		_door = DoorScene.Instantiate<Door>();
+		GetParent().AddChild(_door);
+	}
+
+	private void RemoveDoor()
+	{
+		_door?.QueueFree();
+		_door = null;
 	}
 
 	private void ThrowDoor()
@@ -112,8 +174,7 @@ public partial class Player : CharacterBody2D
 		_body.Scale = Vector2.One;
 		float power = Mathf.Lerp(0.4f, 1f, _charge);
 
-		_door = DoorScene.Instantiate<Door>();
-		GetParent().AddChild(_door);
+		CreateDoor();
 		_door.GlobalPosition = GlobalPosition;
 		_door.Throw(new Vector2(ThrowVelocity.X * _facing, ThrowVelocity.Y) * power);
 	}
@@ -122,8 +183,7 @@ public partial class Player : CharacterBody2D
 	{
 		Vector2 exitVelocity = _door.Velocity * DoorBoost;
 		GlobalPosition = _door.GlobalPosition;
-		_door.QueueFree();
-		_door = null;
+		RemoveDoor();
 		_canThrow = false;
 		return exitVelocity;
 	}
