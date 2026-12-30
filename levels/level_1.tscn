@@ -5,31 +5,31 @@
 [ext_resource type="Script" uid="uid://bpwv2s5ut4rwu" path="res://levels/Goal.cs" id="3_goal"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Floor1"]
-size = Vector2(700, 200)
+size = Vector2(720, 216)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Floor2"]
-size = Vector2(560, 200)
+size = Vector2(576, 216)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Floor3"]
-size = Vector2(550, 200)
+size = Vector2(540, 216)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Island1"]
-size = Vector2(120, 200)
+size = Vector2(144, 216)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Floor4"]
-size = Vector2(1050, 200)
+size = Vector2(1044, 216)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Wall"]
-size = Vector2(400, 560)
+size = Vector2(396, 576)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Floor5"]
-size = Vector2(600, 200)
+size = Vector2(612, 216)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Island2"]
-size = Vector2(120, 200)
+size = Vector2(144, 216)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Ledge"]
-size = Vector2(500, 560)
+size = Vector2(504, 576)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_DeathZone"]
 size = Vector2(10000, 100)
@@ -40,120 +40,120 @@ size = Vector2(40, 60)
 [node name="Level1" type="Node2D" unique_id=552122077]
 
 [node name="Floor1" type="StaticBody2D" parent="." unique_id=882453016]
-position = Vector2(350, 630)
+position = Vector2(360, 648)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor1" unique_id=1885038450]
 shape = SubResource("RectangleShape2D_Floor1")
 
 [node name="ColorRect" type="ColorRect" parent="Floor1" unique_id=1383565333]
-offset_left = -350.0
-offset_top = -100.0
-offset_right = 350.0
-offset_bottom = 100.0
+offset_left = -360.0
+offset_top = -108.0
+offset_right = 360.0
+offset_bottom = 108.0
 color = Color(0.28, 0.33, 0.41, 1)
 
 [node name="Floor2" type="StaticBody2D" parent="." unique_id=1556997086]
-position = Vector2(1120, 630)
+position = Vector2(1152, 648)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor2" unique_id=794779094]
 shape = SubResource("RectangleShape2D_Floor2")
 
 [node name="ColorRect" type="ColorRect" parent="Floor2" unique_id=1396706924]
-offset_left = -280.0
-offset_top = -100.0
-offset_right = 280.0
-offset_bottom = 100.0
+offset_left = -288.0
+offset_top = -108.0
+offset_right = 288.0
+offset_bottom = 108.0
 color = Color(0.28, 0.33, 0.41, 1)
 
 [node name="Floor3" type="StaticBody2D" parent="." unique_id=479173811]
-position = Vector2(2125, 630)
+position = Vector2(2142, 648)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor3" unique_id=1621740276]
 shape = SubResource("RectangleShape2D_Floor3")
 
 [node name="ColorRect" type="ColorRect" parent="Floor3" unique_id=1314259223]
-offset_left = -275.0
-offset_top = -100.0
-offset_right = 275.0
-offset_bottom = 100.0
+offset_left = -270.0
+offset_top = -108.0
+offset_right = 270.0
+offset_bottom = 108.0
 color = Color(0.28, 0.33, 0.41, 1)
 
 [node name="Island1" type="StaticBody2D" parent="." unique_id=1781699035]
-position = Vector2(2780, 630)
+position = Vector2(2808, 648)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Island1" unique_id=866297733]
 shape = SubResource("RectangleShape2D_Island1")
 
 [node name="ColorRect" type="ColorRect" parent="Island1" unique_id=602182475]
-offset_left = -60.0
-offset_top = -100.0
-offset_right = 60.0
-offset_bottom = 100.0
+offset_left = -72.0
+offset_top = -108.0
+offset_right = 72.0
+offset_bottom = 108.0
 color = Color(0.28, 0.33, 0.41, 1)
 
 [node name="Floor4" type="StaticBody2D" parent="." unique_id=2023877460]
-position = Vector2(3775, 630)
+position = Vector2(3798, 648)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor4" unique_id=955389877]
 shape = SubResource("RectangleShape2D_Floor4")
 
 [node name="ColorRect" type="ColorRect" parent="Floor4" unique_id=554025728]
-offset_left = -525.0
-offset_top = -100.0
-offset_right = 525.0
-offset_bottom = 100.0
+offset_left = -522.0
+offset_top = -108.0
+offset_right = 522.0
+offset_bottom = 108.0
 color = Color(0.28, 0.33, 0.41, 1)
 
 [node name="Wall" type="StaticBody2D" parent="." unique_id=496891830]
-position = Vector2(4500, 450)
+position = Vector2(4518, 468)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1050833608]
 shape = SubResource("RectangleShape2D_Wall")
 
 [node name="ColorRect" type="ColorRect" parent="Wall" unique_id=634272577]
-offset_left = -200.0
-offset_top = -280.0
-offset_right = 200.0
-offset_bottom = 280.0
+offset_left = -198.0
+offset_top = -288.0
+offset_right = 198.0
+offset_bottom = 288.0
 color = Color(0.28, 0.33, 0.41, 1)
 
 [node name="Floor5" type="StaticBody2D" parent="." unique_id=1938359177]
-position = Vector2(5000, 630)
+position = Vector2(5022, 648)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor5" unique_id=1812932915]
 shape = SubResource("RectangleShape2D_Floor5")
 
 [node name="ColorRect" type="ColorRect" parent="Floor5" unique_id=331774688]
-offset_left = -300.0
-offset_top = -100.0
-offset_right = 300.0
-offset_bottom = 100.0
+offset_left = -306.0
+offset_top = -108.0
+offset_right = 306.0
+offset_bottom = 108.0
 color = Color(0.28, 0.33, 0.41, 1)
 
 [node name="Island2" type="StaticBody2D" parent="." unique_id=1870405689]
-position = Vector2(5700, 630)
+position = Vector2(5724, 648)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Island2" unique_id=309151996]
 shape = SubResource("RectangleShape2D_Island2")
 
 [node name="ColorRect" type="ColorRect" parent="Island2" unique_id=213984529]
-offset_left = -60.0
-offset_top = -100.0
-offset_right = 60.0
-offset_bottom = 100.0
+offset_left = -72.0
+offset_top = -108.0
+offset_right = 72.0
+offset_bottom = 108.0
 color = Color(0.28, 0.33, 0.41, 1)
 
 [node name="Ledge" type="StaticBody2D" parent="." unique_id=709437845]
-position = Vector2(6150, 450)
+position = Vector2(6192, 468)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ledge" unique_id=1025075966]
 shape = SubResource("RectangleShape2D_Ledge")
 
 [node name="ColorRect" type="ColorRect" parent="Ledge" unique_id=2078146145]
-offset_left = -250.0
-offset_top = -280.0
-offset_right = 250.0
-offset_bottom = 280.0
+offset_left = -252.0
+offset_top = -288.0
+offset_right = 252.0
+offset_bottom = 288.0
 color = Color(0.28, 0.33, 0.41, 1)
 
 [node name="DeathZone" type="Area2D" parent="." unique_id=2046716620]
@@ -165,7 +165,7 @@ script = ExtResource("2_deathzone")
 shape = SubResource("RectangleShape2D_DeathZone")
 
 [node name="Goal" type="Area2D" parent="." unique_id=1897390525]
-position = Vector2(6250, 140)
+position = Vector2(6300, 150)
 collision_mask = 2
 script = ExtResource("3_goal")
 
@@ -180,10 +180,10 @@ offset_bottom = 30.0
 color = Color(1, 0.85, 0.1, 1)
 
 [node name="Player" parent="." unique_id=280642094 instance=ExtResource("1_player")]
-position = Vector2(100, 510)
+position = Vector2(108, 520)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1478104948]
 limit_left = 0
-limit_right = 6400
-limit_bottom = 730
+limit_right = 6444
+limit_bottom = 756
 position_smoothing_enabled = true
