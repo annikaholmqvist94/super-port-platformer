@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ct5op22jf20lf"]
+
+[ext_resource type="Script" uid="uid://bscpumus6nt4a" path="res://Door.cs" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hun61"]
+size = Vector2(40, 40)
+
+[node name="Door" type="CharacterBody2D" unique_id=518817959]
+collision_layer = 4
+script = ExtResource("1_door")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1900783133]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.050431192, 0.026395082, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2121238902]
+shape = SubResource("RectangleShape2D_hun61")

@@ -5,6 +5,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
 size = Vector2(1000, 40)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(200, 40)
+
 [node name="Main" type="Node2D" unique_id=52683518]
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1029232333]
@@ -17,6 +20,18 @@ shape = SubResource("RectangleShape2D_7dm0k")
 offset_left = -500.0
 offset_top = -20.0
 offset_right = 500.0
+offset_bottom = 20.0
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(900, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="ColorRect" type="ColorRect" parent="Platform"]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
 offset_bottom = 20.0
 
 [node name="Player" parent="." unique_id=1261599951 instance=ExtResource("1_player")]
